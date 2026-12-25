@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ChronoFlow" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>ChronoFlow — Time Management &amp; Alarm Clock</title>
+  <meta name="description" content="A crisp, modern time management app featuring a smart alarm clock, task scheduler, timeline view, Pomodoro focus timer, and precision stopwatch." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ccircle cx='32' cy='34' r='18' fill='none' stroke='url(%23g)' stroke-width='4.5'/%3E%3Cpath d='M32 24v10l7 5' fill='none' stroke='%23f8fafc' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 14l-5 5M48 14l5 5' stroke='%23f59e0b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2.5 2.5"></path>
+            <path d="M5 3L2 6"></path>
+            <path d="M22 6l-3-3"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ChronoFlow</span>
+          <span class="brand-sub">Time &amp; Alarm</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist" aria-orientation="vertical">
+        <button class="nav-item active" data-view="dashboard" role="tab" aria-selected="true" id="tab-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="alarms" role="tab" aria-selected="false" id="tab-alarms">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2 2"></path>
+            <path d="M5 3L2 6"></path>
+            <path d="M22 6l-3-3"></path>
+          </svg>
+          <span>Alarms</span>
+          <span class="nav-badge" id="nav-alarm-count">0</span>
+        </button>
+        <button class="nav-item" data-view="tasks" role="tab" aria-selected="false" id="tab-tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Tasks</span>
+          <span class="nav-badge" id="nav-task-count">0</span>
+        </button>
+        <button class="nav-item" data-view="focus" role="tab" aria-selected="false" id="tab-focus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 3"></path>
+          </svg>
+          <span>Focus Timer</span>
+          <span class="nav-dot" id="nav-focus-dot" hidden aria-label="Timer running"></span>
+        </button>
+        <button class="nav-item" data-view="blocker" role="tab" aria-selected="false" id="tab-blocker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <line x1="9" y1="12" x2="15" y2="12"></line>
+          </svg>
+          <span>App Blocker</span>
+          <span class="nav-dot shield-dot" id="nav-blocker-dot" hidden aria-label="Focus Shield active"></span>
+        </button>
+        <button class="nav-item" data-view="stopwatch" role="tab" aria-selected="false" id="tab-stopwatch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="10" y1="2" x2="14" y2="2"></line>
+            <line x1="12" y1="14" x2="15" y2="11"></line>
+            <circle cx="12" cy="14" r="8"></circle>
+          </svg>
+          <span>Stopwatch</span>
+          <span class="nav-dot" id="nav-stopwatch-dot" hidden aria-label="Stopwatch running"></span>
+        </button>
+        <button class="nav-item" data-view="settings" role="tab" aria-selected="false" id="tab-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-status" id="sidebar-next-alarm">
+          <span class="mini-status-label">Next Alarm</span>
+          <span class="mini-status-value" id="sidebar-alarm-val">No active alarm</span>
+        </div>
+        <button class="btn-ghost-icon full-width hidden" id="btn-install-pwa" title="Install ChronoFlow as an app">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Install App</span>
+        </button>
+        <button class="btn-ghost-icon full-width" id="btn-theme-toggle" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">Light Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-title">Overview</h1>
+          <span class="date-pill" id="topbar-date">—</span>
+        </div>
+
+        <div class="topbar-right">
+          <button class="pill-btn shield-pill hidden" id="topbar-shield-pill" title="Focus Shield is active — click to open App Blocker">
+            <span class="pulse-dot rose"></span>
+            <span id="topbar-shield-text">Shield ON</span>
+          </button>
+
+          <button class="pill-btn hidden" id="topbar-focus-pill" title="Return to active Focus Timer">
+            <span class="pulse-dot teal"></span>
+            <span class="mono" id="topbar-focus-time">25:00</span>
+          </button>
+
+          <button class="pill-btn amber-pill" id="topbar-alarm-pill" title="Go to Alarms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="topbar-next-alarm">No alarm</span>
+          </button>
+
+          <button class="clock-chip" id="btn-format-toggle" title="Click to toggle 12h / 24h format">
+            <span class="mono" id="topbar-clock">--:--:--</span>
+            <span class="ampm" id="topbar-ampm"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content">
+        <!-- DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard" aria-labelledby="tab-dashboard">
+          <div class="hero-card">
+            <div class="hero-clock-block">
+              <div class="hero-greeting" id="hero-greeting">Good afternoon</div>
+              <div class="hero-time-row">
+                <span class="hero-time mono" id="hero-time">12:00</span>
+                <span class="hero-seconds mono" id="hero-seconds">00</span>
+                <span class="hero-ampm" id="hero-ampm">PM</span>
+              </div>
+              <div class="hero-meta">
+                <span id="hero-date">Monday, December 21</span>
+                <span class="dot-sep">•</span>
+                <span id="hero-tz">Local Time</span>
+              </div>
+              <div class="hero-minute-track" title="Progress of current minute">
+                <div class="hero-minute-fill" id="hero-minute-fill"></div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="hero-new-alarm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Set Alarm
+              </button>
+              <button class="btn btn-secondary" id="hero-start-focus">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Start Focus
+              </button>
+              <button class="btn btn-outline" id="hero-test-alarm" title="Preview the ringing alarm modal and sound">
+                Test Alarm
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Next Alarm</div>
+              <div class="kpi-value mono" id="kpi-next-alarm">—</div>
+              <div class="kpi-sub" id="kpi-next-alarm-sub">No active alarms</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Tasks Done Today</div>
+              <div class="kpi-value mono" id="kpi-tasks-done">0 / 0</div>
+              <div class="kpi-progress-track">
+                <div class="kpi-progress-fill" id="kpi-tasks-bar"></div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Focus Time Today</div>
+              <div class="kpi-value mono" id="kpi-focus-time">0m</div>
+              <div class="kpi-sub" id="kpi-focus-sessions">0 sessions completed</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Planned Duration</div>
+              <div class="kpi-value mono" id="kpi-planned-time">0m</div>
+              <div class="kpi-sub" id="kpi-pending-count">0 active tasks remaining</div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <!-- Today's Priority Tasks -->
+            <div class="card">
+              <div class="card-header">
+                <h2>Priority Tasks</h2>
+                <button class="link-btn" data-goto="tasks">View all →</button>
+              </div>
+              <form class="quick-form" id="dash-task-form">
+                <input type="text" id="dash-task-input" placeholder="Quick add a task..." autocomplete="off" required />
+                <select id="dash-task-priority" aria-label="Priority">
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+              </form>
+              <div class="dash-list" id="dash-tasks-list"></div>
+            </div>
+
+            <!-- Upcoming Alarms -->
+            <div class="card">
+              <div class="card-header">
+                <h2>Upcoming Alarms</h2>
+                <button class="link-btn" data-goto="alarms">Manage →</button>
+              </div>
+              <div class="dash-list" id="dash-alarms-list"></div>
+            </div>
+          </div>
+
+          <!-- Quick Focus Presets -->
+          <div class="card quick-focus-strip">
+            <div class="card-header compact">
+              <h2>Quick Focus Launch</h2>
+              <span class="muted small">Jump straight into a timed session</span>
+            </div>
+            <div class="preset-row">
+              <button class="preset-chip" data-quick-focus="25">
+                <strong>25 min</strong>
+                <span>Pomodoro</span>
+              </button>
+              <button class="preset-chip" data-quick-focus="50">
+                <strong>50 min</strong>
+                <span>Deep Work</span>
+              </button>
+              <button class="preset-chip" data-quick-focus="15">
+                <strong>15 min</strong>
+                <span>Quick Sprint</span>
+              </button>
+              <button class="preset-chip" data-quick-focus="5">
+                <strong>5 min</strong>
+                <span>Short Break</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ALARMS VIEW -->
+        <section class="view" id="view-alarms" aria-labelledby="tab-alarms">
+          <div class="section-bar">
+            <div>
+              <h2 class="section-heading">Alarm Clock</h2>
+              <p class="muted">Create repeating or one-time alarms with custom tones and snooze support.</p>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-outline" id="btn-test-alarm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                Test Ring
+              </button>
+              <button class="btn btn-primary" id="btn-open-alarm-modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                New Alarm
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Snooze Banner -->
+          <div class="snooze-banner hidden" id="snooze-banner">
+            <div class="snooze-info">
+              <span class="pulse-dot amber"></span>
+              <span id="snooze-banner-text">Alarm snoozed</span>
+            </div>
+            <button class="btn btn-sm btn-outline" id="btn-cancel-snooze">Cancel Snooze</button>
+          </div>
+
+          <!-- Notification notice -->
+          <div class="info-banner" id="notif-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Keep this tab open so your alarms ring right on time. Enable browser notifications for background alerts.</span>
+            <button class="btn btn-sm btn-secondary" id="btn-enable-notif-banner">Enable Alerts</button>
+          </div>
+
+          <div class="alarms-grid" id="alarms-grid"></div>
+        </section>
+
+        <!-- TASKS VIEW -->
+        <section class="view" id="view-tasks" aria-labelledby="tab-tasks">
+          <div class="section-bar">
+            <div>
+              <h2 class="section-heading">Tasks &amp; Schedule</h2>
+              <p class="muted">Plan your day, link reminders to alarms, and launch focused work blocks.</p>
+            </div>
+            <div class="section-actions">
+              <div class="segmented" role="group" aria-label="Task view mode">
+                <button class="seg-btn active" data-task-mode="list">List</button>
+                <button class="seg-btn" data-task-mode="timeline">Timeline</button>
+              </div>
+              <button class="btn btn-primary" id="btn-open-task-modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                New Task
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="task-search" placeholder="Search tasks..." />
+            </div>
+            <div class="filter-chips" id="task-status-filters">
+              <button class="chip active" data-status="all">All</button>
+              <button class="chip" data-status="active">Active</button>
+              <button class="chip" data-status="completed">Completed</button>
+            </div>
+            <select id="task-category-filter" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="study">Study</option>
+              <option value="health">Health</option>
+            </select>
+            <select id="task-priority-filter" aria-label="Filter by priority">
+              <option value="all">All Priorities</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <button class="btn btn-sm btn-outline" id="btn-clear-completed">Clear Done</button>
+          </div>
+
+          <div class="task-progress-card">
+            <div class="task-progress-top">
+              <span id="task-summary-text">0 of 0 tasks completed</span>
+              <span class="mono" id="task-summary-pct">0%</span>
+            </div>
+            <div class="kpi-progress-track">
+              <div class="kpi-progress-fill" id="task-summary-bar"></div>
+            </div>
+          </div>
+
+          <!-- List Mode -->
+          <div id="tasks-list-wrap" class="tasks-list"></div>
+
+          <!-- Timeline Mode -->
+          <div id="tasks-timeline-wrap" class="timeline-card hidden">
+            <div class="timeline-header">
+              <h3>Daily Time Blocks</h3>
+              <span class="muted small">Tasks with a scheduled time appear on the timeline</span>
+            </div>
+            <div class="timeline-body" id="timeline-body"></div>
+          </div>
+        </section>
+
+        <!-- FOCUS TIMER VIEW -->
+        <section class="view" id="view-focus" aria-labelledby="tab-focus">
+          <div class="focus-layout">
+            <div class="card focus-main-card">
+              <div class="focus-modes" role="tablist" aria-label="Focus mode">
+                <button class="mode-tab active" data-mode="focus">Focus</button>
+                <button class="mode-tab" data-mode="short">Short Break</button>
+                <button class="mode-tab" data-mode="long">Long Break</button>
+              </div>
+
+              <div class="timer-ring-wrap">
+                <svg class="timer-svg" viewBox="0 0 260 260" aria-hidden="true">
+                  <circle class="timer-track" cx="130" cy="130" r="114"></circle>
+                  <circle class="timer-progress" id="timer-progress-ring" cx="130" cy="130" r="114"></circle>
+                </svg>
+                <div class="timer-center">
+                  <span class="timer-mode-label" id="timer-mode-label">Focus Session</span>
+                  <span class="timer-display mono" id="timer-display">25:00</span>
+                  <span class="timer-cycle" id="timer-cycle-label">Cycle 1 of 4</span>
+                </div>
+              </div>
+
+              <div class="focus-task-select-wrap">
+                <label for="focus-task-select">Working on:</label>
+                <select id="focus-task-select">
+                  <option value="">— No specific task —</option>
+                </select>
+              </div>
+
+              <div class="timer-controls">
+                <button class="btn btn-outline icon-only-lg" id="btn-timer-reset" title="Reset timer" aria-label="Reset timer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                  </svg>
+                </button>
+                <button class="btn btn-primary btn-lg" id="btn-timer-toggle">
+                  <svg id="timer-play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                  <svg id="timer-pause-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                  </svg>
+                  <span id="timer-toggle-label">Start</span>
+                </button>
+                <button class="btn btn-outline icon-only-lg" id="btn-timer-skip" title="Skip to next phase" aria-label="Skip to next phase">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                    <line x1="19" y1="5" x2="19" y2="19"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="custom-duration-row">
+                <label class="muted small" for="custom-focus-mins">Quick custom (min):</label>
+                <input type="number" id="custom-focus-mins" min="1" max="180" value="25" />
+                <button class="btn btn-sm btn-secondary" id="btn-apply-custom-timer">Set</button>
+              </div>
+            </div>
+
+            <div class="focus-side-stack">
+              <div class="card">
+                <div class="card-header compact">
+                  <h3>7-Day Focus Trend</h3>
+                  <span class="mono small muted" id="focus-week-total">0m total</span>
+                </div>
+                <div class="week-chart" id="focus-week-chart"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header compact">
+                  <h3>Today's Sessions</h3>
+                  <span class="mono small muted" id="focus-today-count">0 done</span>
+                </div>
+                <div class="session-log" id="focus-session-log"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- APP BLOCKER VIEW -->
+        <section class="view" id="view-blocker" aria-labelledby="tab-blocker">
+          <!-- Native Android Permission Bar (visible inside Android APK) -->
+          <div class="native-badge-bar hidden" id="native-perm-bar">
+            <button type="button" class="native-perm-btn" id="btn-native-usage-perm">Usage Access (App Blocker)</button>
+            <button type="button" class="native-perm-btn" id="btn-native-overlay-perm">Display Over Apps (Lock Screen)</button>
+            <button type="button" class="native-perm-btn" id="btn-native-alarm-perm">Exact Alarms Permission</button>
+          </div>
+
+          <!-- Shield Hero Status -->
+          <div class="shield-hero" id="shield-hero">
+            <div class="shield-hero-left">
+              <div class="shield-icon-badge" id="shield-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="shield-state-eyebrow" id="shield-state-eyebrow">FOCUS SHIELD OFF</div>
+                <h2 class="shield-hero-title" id="shield-hero-title">Distraction Blocker Ready</h2>
+                <p class="muted small" id="shield-hero-sub">Enable Focus Shield to guard against tab switches and track distraction slips. Generate a Windows companion script for OS-level blocking.</p>
+              </div>
+            </div>
+            <div class="shield-hero-actions">
+              <button class="btn btn-primary" id="btn-shield-toggle">Enable Shield</button>
+              <button class="btn btn-secondary" id="btn-shield-zen">Zen Lock View</button>
+            </div>
+          </div>
+
+          <!-- Shield KPI Stats -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Active Blocklist</div>
+              <div class="kpi-value mono" id="blk-kpi-count">0</div>
+              <div class="kpi-sub" id="blk-kpi-breakdown">0 sites · 0 apps</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Current Streak</div>
+              <div class="kpi-value mono" id="blk-kpi-streak">00:00</div>
+              <div class="kpi-sub" id="blk-kpi-streak-sub">Shield is paused</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Slips Today</div>
+              <div class="kpi-value mono" id="blk-kpi-slips">0</div>
+              <div class="kpi-sub" id="blk-kpi-away">0s total time away</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Protection Mode</div>
+              <div class="kpi-value" id="blk-kpi-mode" style="font-size:20px;">Standard</div>
+              <div class="kpi-sub" id="blk-kpi-mode-sub">One-click toggle</div>
+            </div>
+          </div>
+
+          <!-- Shield Settings Strip -->
+          <div class="card blocker-options-card">
+            <div class="blocker-opt-grid">
+              <div class="blocker-opt">
+                <div>
+                  <strong>Strict Mode Lock</strong>
+                  <p class="muted small">Require typing a pledge phrase before turning off Focus Shield.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="blk-strict-mode" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="blocker-opt">
+                <div>
+                  <strong>Auto-Enable with Focus Timer</strong>
+                  <p class="muted small">Automatically turn on Focus Shield whenever a Pomodoro starts.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="blk-auto-focus" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="blocker-opt">
+                <div>
+                  <strong>Tab-Switch Alert</strong>
+                  <p class="muted small">Play a gentle reminder tone &amp; notify if you leave this tab during focus.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="blk-tab-alert" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-grid blocker-main-grid">
+            <!-- Blocklist Manager -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Blocked Apps &amp; Websites</h2>
+                  <span class="muted small">Add apps (e.g. Discord.exe) or domains (e.g. youtube.com)</span>
+                </div>
+              </div>
+
+              <form class="blocker-add-form" id="blocker-add-form">
+                <input type="text" id="blk-input-target" placeholder="e.g. youtube.com or Discord" required autocomplete="off" />
+                <select id="blk-input-type" aria-label="Entry type">
+                  <option value="site">Website</option>
+                  <option value="app">Desktop App</option>
+                </select>
+                <select id="blk-input-cat" aria-label="Category">
+                  <option value="social">Social</option>
+                  <option value="video">Video</option>
+                  <option value="gaming">Gaming</option>
+                  <option value="chat">Messaging</option>
+                  <option value="news">News</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm">Block</button>
+              </form>
+
+              <div class="preset-chips-wrap">
+                <span class="muted small" style="font-weight:600;">Quick add:</span>
+                <button type="button" class="quick-blk-chip" data-quick-blk="youtube.com|site|video">+ YouTube</button>
+                <button type="button" class="quick-blk-chip" data-quick-blk="instagram.com|site|social">+ Instagram</button>
+                <button type="button" class="quick-blk-chip" data-quick-blk="tiktok.com|site|video">+ TikTok</button>
+                <button type="button" class="quick-blk-chip" data-quick-blk="x.com|site|social">+ X</button>
+                <button type="button" class="quick-blk-chip" data-quick-blk="reddit.com|site|social">+ Reddit</button>
+                <button type="button" class="quick-blk-chip" data-quick-blk="netflix.com|site|video">+ Netflix</button>
+                <button type="button" class="quick-blk-chip" data-quick-blk="Discord|app|chat">+ Discord</button>
+                <button type="button" class="quick-blk-chip" data-quick-blk="Steam|app|gaming">+ Steam</button>
+                <button type="button" class="quick-blk-chip" data-quick-blk="Telegram|app|chat">+ Telegram</button>
+              </div>
+
+              <div class="blocklist-items" id="blocklist-items"></div>
+            </div>
+
+            <!-- Distraction Log -->
+            <div class="card">
+              <div class="card-header">
+                <h2>Distraction Log</h2>
+                <button class="btn btn-sm btn-outline" id="btn-clear-slips">Clear Log</button>
+              </div>
+              <div class="slip-log" id="slip-log"></div>
+            </div>
+          </div>
+
+          <!-- Windows OS-Level Companion Blocker -->
+          <div class="card os-blocker-card">
+            <div class="card-header">
+              <div>
+                <h3>Windows Desktop App &amp; Website Blocker (Optional Companion Script)</h3>
+                <p class="muted small">Browsers sandbox web apps from closing other OS apps or editing system files. For real OS-level blocking on Windows, download this reversible PowerShell script generated directly from your enabled blocklist above.</p>
+              </div>
+            </div>
+            <div class="os-blocker-controls">
+              <div class="inline-controls">
+                <label class="muted small" for="os-block-duration">Session duration (min):</label>
+                <input type="number" class="num-input" id="os-block-duration" min="5" max="480" value="25" />
+              </div>
+              <div class="btn-row-wrap">
+                <button class="btn btn-primary btn-sm" id="btn-download-ps1">Download Blocker (.ps1)</button>
+                <button class="btn btn-secondary btn-sm" id="btn-download-unblock">Download Unblock (.ps1)</button>
+                <button class="btn btn-outline btn-sm" id="btn-copy-ps1">Copy Script</button>
+              </div>
+            </div>
+            <details class="script-preview-details">
+              <summary class="muted small">Preview generated PowerShell script &amp; hosts file entries</summary>
+              <pre class="script-preview mono" id="os-script-preview"></pre>
+            </details>
+            <div class="os-note muted small">
+              <strong>How to run:</strong> Right-click PowerShell → <em>Run as Administrator</em> → run <code>.\chronoflow-blocker.ps1</code>. It blocks listed websites via the Windows hosts file (auto-restores when the timer ends or via Ctrl+C / <code>chronoflow-unblock.ps1</code>) and gently closes listed desktop apps if launched during focus.
+            </div>
+          </div>
+        </section>
+
+        <!-- STOPWATCH VIEW -->
+        <section class="view" id="view-stopwatch" aria-labelledby="tab-stopwatch">
+          <div class="card stopwatch-card">
+            <div class="stopwatch-display-wrap">
+              <span class="stopwatch-main mono" id="sw-main">00:00</span>
+              <span class="stopwatch-ms mono" id="sw-ms">.00</span>
+            </div>
+
+            <div class="timer-controls">
+              <button class="btn btn-outline btn-lg-side" id="btn-sw-lap" disabled>Lap</button>
+              <button class="btn btn-primary btn-lg" id="btn-sw-toggle">
+                <span id="sw-toggle-label">Start</span>
+              </button>
+              <button class="btn btn-outline btn-lg-side" id="btn-sw-reset" disabled>Reset</button>
+            </div>
+          </div>
+
+          <div class="card laps-card">
+            <div class="card-header compact">
+              <h3>Recorded Laps</h3>
+              <button class="btn btn-sm btn-outline" id="btn-sw-copy" disabled>Copy Laps</button>
+            </div>
+            <div class="table-wrap">
+              <table class="laps-table">
+                <thead>
+                  <tr>
+                    <th>Lap</th>
+                    <th>Split Time</th>
+                    <th>Total Time</th>
+                    <th>Note</th>
+                  </tr>
+                </thead>
+                <tbody id="sw-laps-body">
+                  <tr><td colspan="4" class="empty-cell">No laps recorded yet. Start the stopwatch and press Lap.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section class="view" id="view-settings" aria-labelledby="tab-settings">
+          <div class="settings-grid">
+            <div class="card">
+              <h3>Clock &amp; Appearance</h3>
+              <div class="setting-row">
+                <div>
+                  <strong>24-Hour Format</strong>
+                  <p class="muted small">Display times as 14:30 instead of 2:30 PM.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="set-24h" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Theme Mode</strong>
+                  <p class="muted small">Switch between dark slate and warm daylight appearance.</p>
+                </div>
+                <select id="set-theme">
+                  <option value="dark">Dark</option>
+                  <option value="light">Light</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Browser Notifications</strong>
+                  <p class="muted small" id="notif-status-text">Checking permission status...</p>
+                </div>
+                <button class="btn btn-sm btn-secondary" id="btn-settings-notif">Enable</button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Keep Screen Awake</strong>
+                  <p class="muted small" id="wakelock-status-text">Prevents screen lock during Focus Timer, Zen Lock &amp; ringing alarms.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="set-wakelock" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row" id="native-android-row">
+                <div>
+                  <strong id="platform-status-title">Mobile / Offline App Status</strong>
+                  <p class="muted small" id="platform-status-desc">PWA offline cache ready. Install to Home Screen for app-like experience.</p>
+                </div>
+                <button class="btn btn-sm btn-primary hidden" id="btn-settings-install">Install</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Alarm Defaults</h3>
+              <div class="setting-row">
+                <div>
+                  <strong>Default Ring Tone</strong>
+                  <p class="muted small">Tone used when creating a new alarm or finishing a focus timer.</p>
+                </div>
+                <div class="inline-controls">
+                  <select id="set-default-tone">
+                    <option value="chime">Gentle Chime</option>
+                    <option value="sunrise">Sunrise Pulse</option>
+                    <option value="beep">Digital Beep</option>
+                    <option value="zen">Zen Bell</option>
+                    <option value="radar">Radar Alert</option>
+                  </select>
+                  <button class="btn btn-sm btn-outline" id="btn-settings-preview-tone">Preview</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Master Volume</strong>
+                  <p class="muted small">Adjust loudness for synthesized alarms and chimes.</p>
+                </div>
+                <div class="range-wrap">
+                  <input type="range" id="set-volume" min="0" max="100" value="75" />
+                  <span class="mono small" id="set-volume-val">75%</span>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Default Snooze Duration</strong>
+                  <p class="muted small">Minutes added when snoozing a ringing alarm.</p>
+                </div>
+                <select id="set-default-snooze">
+                  <option value="5">5 min</option>
+                  <option value="10">10 min</option>
+                  <option value="15">15 min</option>
+                  <option value="30">30 min</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Focus Timer Defaults</h3>
+              <div class="setting-row">
+                <div>
+                  <strong>Focus Duration (min)</strong>
+                  <p class="muted small">Length of each deep work session.</p>
+                </div>
+                <input type="number" class="num-input" id="set-focus-min" min="1" max="180" value="25" />
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Short Break (min)</strong>
+                  <p class="muted small">Quick rest between focus sessions.</p>
+                </div>
+                <input type="number" class="num-input" id="set-short-min" min="1" max="60" value="5" />
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Long Break (min)</strong>
+                  <p class="muted small">Extended break after 4 completed cycles.</p>
+                </div>
+                <input type="number" class="num-input" id="set-long-min" min="1" max="90" value="15" />
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Auto-Start Next Phase</strong>
+                  <p class="muted small">Automatically begin break or next focus session when timer hits zero.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="set-auto-start" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Data &amp; Backup</h3>
+              <p class="muted small" style="margin-bottom: 14px;">All alarms, tasks, settings, and focus history are saved locally in your browser.</p>
+              <div class="btn-row-wrap">
+                <button class="btn btn-secondary btn-sm" id="btn-export-data">Export JSON</button>
+                <label class="btn btn-outline btn-sm file-label">
+                  Import JSON
+                  <input type="file" id="input-import-data" accept=".json" hidden />
+                </label>
+                <button class="btn btn-danger-outline btn-sm" id="btn-reset-data">Reset All Data</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-btn active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+      <span>Home</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="alarms">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3L2 6M22 6l-3-3"></path></svg>
+      <span>Alarms</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="tasks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      <span>Tasks</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="focus">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+      <span>Focus</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="blocker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      <span>Blocker</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="stopwatch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="2" x2="14" y2="2"></line><circle cx="12" cy="14" r="8"></circle><line x1="12" y1="14" x2="15" y2="11"></line></svg>
+      <span>Watch</span>
+    </button>
+  </nav>
+
+  <!-- ALARM CREATE / EDIT MODAL -->
+  <div class="modal-backdrop hidden" id="alarm-modal" role="dialog" aria-modal="true" aria-labelledby="alarm-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="alarm-modal-title">New Alarm</h3>
+        <button class="icon-close" data-close-modal="alarm-modal" aria-label="Close modal">×</button>
+      </div>
+      <form id="alarm-form">
+        <input type="hidden" id="alarm-id" />
+        <div class="form-group">
+          <label for="alarm-time">Time</label>
+          <input type="time" id="alarm-time" required class="time-input-lg mono" />
+        </div>
+        <div class="form-group">
+          <label for="alarm-label">Label</label>
+          <input type="text" id="alarm-label" placeholder="Morning standup, Workout, Take meds..." maxlength="60" />
+        </div>
+        <div class="form-group">
+          <div class="label-row">
+            <label>Repeat Days</label>
+            <div class="shortcut-links">
+              <button type="button" class="link-xs" data-days="none">Once</button>
+              <button type="button" class="link-xs" data-days="weekdays">Weekdays</button>
+              <button type="button" class="link-xs" data-days="weekends">Weekends</button>
+              <button type="button" class="link-xs" data-days="daily">Daily</button>
+            </div>
+          </div>
+          <div class="day-picker" id="alarm-days-picker">
+            <button type="button" class="day-btn" data-day="0">S</button>
+            <button type="button" class="day-btn" data-day="1">M</button>
+            <button type="button" class="day-btn" data-day="2">T</button>
+            <button type="button" class="day-btn" data-day="3">W</button>
+            <button type="button" class="day-btn" data-day="4">T</button>
+            <button type="button" class="day-btn" data-day="5">F</button>
+            <button type="button" class="day-btn" data-day="6">S</button>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="alarm-tone">Sound Tone</label>
+            <div class="inline-controls">
+              <select id="alarm-tone">
+                <option value="chime">Gentle Chime</option>
+                <option value="sunrise">Sunrise Pulse</option>
+                <option value="beep">Digital Beep</option>
+                <option value="zen">Zen Bell</option>
+                <option value="radar">Radar Alert</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-outline" id="btn-modal-preview-tone" title="Preview sound">▶</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="alarm-snooze">Snooze Duration</label>
+            <select id="alarm-snooze">
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="alarm-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Alarm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TASK CREATE / EDIT MODAL -->
+  <div class="modal-backdrop hidden" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="task-modal-title">New Task</h3>
+        <button class="icon-close" data-close-modal="task-modal" aria-label="Close modal">×</button>
+      </div>
+      <form id="task-form">
+        <input type="hidden" id="task-id" />
+        <div class="form-group">
+          <label for="task-title">Task Title</label>
+          <input type="text" id="task-title" placeholder="Finish quarterly report..." maxlength="100" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-category">Category</label>
+            <select id="task-category">
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="study">Study</option>
+              <option value="health">Health</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="task-time">Scheduled Time (optional)</label>
+            <input type="time" id="task-time" />
+          </div>
+          <div class="form-group">
+            <label for="task-duration">Duration (min)</label>
+            <input type="number" id="task-duration" min="5" max="480" value="30" />
+          </div>
+        </div>
+        <div class="form-group checkbox-group" id="task-alarm-opt-wrap">
+          <label class="checkbox-label">
+            <input type="checkbox" id="task-create-alarm" />
+            <span>Also create an alarm at the scheduled time</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="task-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RINGING ALARM FULLSCREEN OVERLAY -->
+  <div class="ring-overlay hidden" id="ring-overlay" role="alertdialog" aria-modal="true" aria-labelledby="ring-label">
+    <div class="ring-card">
+      <div class="ring-bell-anim" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </div>
+      <div class="ring-status">ALARM RINGING</div>
+      <div class="ring-time mono" id="ring-time">07:00</div>
+      <h2 class="ring-label" id="ring-label">Morning Alarm</h2>
+      <div class="ring-actions">
+        <button class="btn btn-secondary btn-xl" id="btn-ring-snooze">Snooze 5m</button>
+        <button class="btn btn-primary btn-xl" id="btn-ring-dismiss">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRICT MODE EXIT CHALLENGE MODAL -->
+  <div class="modal-backdrop hidden" id="strict-modal" role="dialog" aria-modal="true" aria-labelledby="strict-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="strict-modal-title">Strict Mode Active</h3>
+        <button class="icon-close" data-close-modal="strict-modal" aria-label="Close modal">×</button>
+      </div>
+      <p class="muted" style="margin-top:0;">Focus Shield is locked in Strict Mode to prevent impulsive breaks. Type the phrase below exactly to disable it:</p>
+      <div class="pledge-box mono" id="strict-pledge-phrase">I choose focus</div>
+      <form id="strict-unlock-form">
+        <div class="form-group">
+          <input type="text" id="strict-pledge-input" placeholder="Type: I choose focus" autocomplete="off" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-close-modal="strict-modal">Stay Focused</button>
+          <button type="submit" class="btn btn-danger-outline" id="btn-strict-confirm" disabled>Unlock Shield</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN ZEN SHIELD OVERLAY -->
+  <div class="zen-overlay hidden" id="zen-overlay" role="dialog" aria-modal="true" aria-label="Zen Focus Shield">
+    <div class="zen-card">
+      <div class="zen-badge">
+        <span class="pulse-dot teal"></span>
+        <span>FOCUS SHIELD ACTIVE</span>
+      </div>
+      <div class="zen-timer mono" id="zen-timer-display">25:00</div>
+      <h2 class="zen-task" id="zen-task-label">Deep Focus Mode</h2>
+      <div class="zen-stats">
+        <span id="zen-streak-stat">Streak: 00:00</span>
+        <span class="dot-sep">•</span>
+        <span id="zen-blocked-stat">0 distractions blocked</span>
+        <span class="dot-sep">•</span>
+        <span id="zen-slips-stat">0 slips</span>
+      </div>
+      <div class="zen-blocked-pills" id="zen-blocked-pills"></div>
+      <div class="zen-actions">
+        <button class="btn btn-secondary btn-lg" id="btn-zen-timer-toggle">Start Focus Timer</button>
+        <button class="btn btn-outline btn-lg-side" id="btn-zen-exit">Exit Zen View</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
